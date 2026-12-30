@@ -1,0 +1,376 @@
+/* The app's own colours, from its studio-app.json. "field" is the large area at the top of the home page. */
+:root {
+  color-scheme: light dark;
+  --primary: #0F766E;
+  --primaryVariant: #CCFBF1;
+  --accent: #B45309;
+  --bgPrimary: #FFFFFF;
+  --bgSecondary: #F8FAFC;
+  --bgElevated: #F1F5F9;
+  --fgPrimary: #0F172A;
+  --fgSecondary: #475569;
+  --fgTertiary: #64748B;
+  --error: #B91C1C;
+  --warning: #B45309;
+  --info: #0369A1;
+  --success: #15803D;
+  --divider: #E2E8F0;
+  --field: #0F766E;
+  --onField: #FFFFFF;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary: #5EEAD4;
+  --primaryVariant: #134E4A;
+  --accent: #FCD34D;
+  --bgPrimary: #0F172A;
+  --bgSecondary: #1E293B;
+  --bgElevated: #263449;
+  --fgPrimary: #F8FAFC;
+  --fgSecondary: #CBD5E1;
+  --fgTertiary: #94A3B8;
+  --error: #FCA5A5;
+  --warning: #FCD34D;
+  --info: #7DD3FC;
+  --success: #86EFAC;
+  --divider: #334155;
+  --field: #134E4A;
+  --onField: #FFFFFF;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bgPrimary);
+  color: var(--fgPrimary);
+  font: 1.0625rem/1.6 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.wrap {
+  max-width: 66rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 2.5rem);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.25rem, 1.4rem + 3.8vw, 4rem);
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: 1.625rem;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.0625rem;
+}
+
+p,
+ul,
+ol {
+  max-width: 68ch;
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--primary);
+  text-underline-offset: 0.18em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.75rem 1rem;
+  background: var(--bgPrimary);
+}
+
+.skip:focus {
+  top: 0.5rem;
+  z-index: 1;
+}
+
+header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 2rem;
+  padding-block: 0.75rem;
+}
+
+.app {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: inherit;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.app img {
+  border-radius: 22%;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+nav a {
+  padding-block: 0.6rem;
+  color: var(--fgSecondary);
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a[aria-current] {
+  color: var(--fgPrimary);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--primary);
+}
+
+.hero {
+  overflow: hidden;
+  background: var(--field);
+  color: var(--onField);
+}
+
+.hero .wrap {
+  display: grid;
+  gap: 2.5rem;
+  justify-items: start;
+  padding-block-start: clamp(3rem, 8vw, 6.5rem);
+}
+
+.hero p {
+  max-width: 46ch;
+  font-size: 1.1875rem;
+}
+
+.pitch {
+  padding-block-end: clamp(1rem, 6vw, 5rem);
+}
+
+.stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block-start: 2rem;
+}
+
+.button {
+  padding: 0.7rem 1.25rem;
+  border-radius: 0.6rem;
+  background: var(--onField);
+  color: var(--field);
+  font-size: 1.0625rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.button:hover {
+  text-decoration: underline;
+}
+
+.hero :focus-visible {
+  outline-color: var(--onField);
+}
+
+.hero .soon {
+  margin-block-start: 2rem;
+  font-weight: 650;
+}
+
+/* The phone stands behind the edge of the field, so only the upper part of its screen shows. */
+.screen {
+  justify-self: center;
+  width: min(19rem, 78vw);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 0.55rem solid #000;
+  border-block-end: 0;
+  border-radius: 2.4rem 2.4rem 0 0;
+}
+
+.screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* On a phone it would only repeat the one in the header. */
+.icon {
+  display: none;
+  width: 14rem;
+  height: auto;
+  margin-block-end: 6.5rem;
+  border-radius: 22%;
+}
+
+section.wrap,
+.band .wrap {
+  padding-block: clamp(2.5rem, 6vw, 4rem);
+}
+
+section.wrap + section.wrap {
+  padding-block-start: 0;
+}
+
+dl,
+.offers {
+  display: grid;
+  gap: 1.75rem 3rem;
+  margin: 0;
+}
+
+dt {
+  font-weight: 650;
+}
+
+dd {
+  max-width: 48ch;
+  margin: 0;
+  color: var(--fgSecondary);
+}
+
+.band {
+  background: var(--bgSecondary);
+}
+
+.band p {
+  margin: 0;
+}
+
+article {
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+article h1 {
+  font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+}
+
+article h2 {
+  margin-block-start: 2.75rem;
+}
+
+article li + li {
+  margin-block-start: 0.35rem;
+}
+
+table {
+  width: 100%;
+  margin-block-end: 1rem;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.7rem 1.5rem 0.7rem 0;
+  border-block-end: 1px solid var(--divider);
+  text-align: start;
+  vertical-align: top;
+}
+
+footer {
+  color: var(--fgSecondary);
+}
+
+footer .wrap {
+  padding-block: 2rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+@media (min-width: 52rem) {
+  .hero .wrap {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 4rem;
+  }
+
+  .icon {
+    display: block;
+  }
+
+  dl,
+  .offers {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* A phone is too narrow for three columns, so each row becomes a block that names its columns. */
+@media (max-width: 40rem) {
+  thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  table,
+  tbody,
+  tr,
+  td {
+    display: block;
+  }
+
+  tr {
+    padding-block: 0.9rem;
+    border-block-end: 1px solid var(--divider);
+  }
+
+  td {
+    padding: 0;
+    border: 0;
+  }
+
+  td + td {
+    margin-block-start: 0.5rem;
+  }
+
+  td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--fgSecondary);
+    font-size: 0.9375rem;
+  }
+}
+
+@media print {
+  header nav,
+  .skip {
+    display: none;
+  }
+}
